@@ -1,49 +1,42 @@
-# Movie Planner Bot — Официальный сайт
+# Movie Planner — Web application
 
-Официальный сайт сервиса Movie Planner Bot — планировщика кино для Telegram.
+Movie Planner is a movie and TV tracking service for building a personal or shared watchlist, scheduling viewing sessions, saving cinema tickets and tracking episode progress.
 
-## Путь к сайту на компьютере
+**Live product:** [movie-planner.ru](https://movie-planner.ru)
 
+## Features
+
+- Search and discover films and TV series, with detailed film cards.
+- Personal and shared libraries, watchlists, ratings, plans and series progress.
+- Web account and onboarding, with integrations for the Telegram app and browser extension.
+
+## Repository
+
+This repository contains the web interface, built in JavaScript, HTML and CSS.
+
+- `index.html` — public landing and account interface.
+- `style.css` — visual styles and responsive layouts.
+- `app.js` — client-side application logic, search, authentication and API integration.
+- `images/` — product imagery and screenshots.
+
+To preview the static files locally, run a simple HTTP server from the repository root and open `http://localhost:8000`:
+
+```bash
+python -m http.server 8000
 ```
-/Users/nikitazaporohzets/Desktop/scripts/movie_planner_site/
-```
 
-## Описание
+The full application uses the Movie Planner backend (including the `/api/site/*` API); the static preview alone is not a standalone backend or a replacement for a signed-in account.
 
-Сайт с лендингом, личным кабинетом (read-only для пользователей с базой и онбордингом для пустой базы), входом по коду из бота и разделами: Планы, Непросмотренные, Сериалы, Оценки, О проекте, FAQ.
+## Deployment
 
-## Структура
+The web interface can be deployed on a static hosting service. In production, the frontend uses the same-origin API on movie-planner.ru.
 
-- `index.html` — основная страница, шапка, модалка входа, экраны кабинета
-- `style.css` — стили в стилистике браузерного расширения
-- `app.js` — логика входа, API, отображение кабинета
-- `images/` — скриншоты бота
+The optional backend environment variables `CHROME_EXTENSION_URL` and `OPERA_EXTENSION_URL` configure the extension-store links shown in the web account.
 
-## Фото в разделе «О проекте»
+- [Chrome extension](https://chromewebstore.google.com/detail/movie-planner-bot/fldeclcfcngcjphhklommcebkpfipdol)
+- [Telegram Mini App](https://t.me/movie_planner_bot/app)
+- [Movie Planner MCP](https://github.com/zapnikita95/movie-planner-mcp)
 
-Чтобы отобразить своё фото в блоке «О проекте»:
+## License
 
-1. Сохраните изображение как **`images/author.png`** (или `images/author.jpg`) в папке `images/` рядом со скриншотами.
-2. Рекомендуемый размер: **квадрат 300×300 или 400×400 px** (на сайте оно обрежется в круг).
-3. Формат: JPG или PNG.
-
-Если файла нет, блок с фото просто не показывается.
-
-## Деплой
-
-Сайт готов к деплою на GitHub Pages, Netlify, Vercel или любой другой хостинг статических сайтов. Для работы личного кабинета нужен бэкенд Movie Planner Bot с API `/api/site/*`.
-
-### Переменные на бэкенде (Railway) для кнопки «Установить расширение»
-
-Чтобы кнопка «💻 Установить расширение» в кабинете вела на нужный магазин (Chrome или Opera), в Railway задайте переменные окружения бота:
-
-- **`CHROME_EXTENSION_URL`** — ссылка на расширение в Chrome Web Store (по умолчанию: текущее расширение Movie Planner Bot).
-- **`OPERA_EXTENSION_URL`** — ссылка на расширение в Opera Add-ons (пока можно указать ту же, что и для Chrome; после публикации в Opera — заменить).
-
-Пример: `CHROME_EXTENSION_URL=https://chromewebstore.google.com/detail/movie-planner-bot/fldeclcfcngcjphhklommcebkpfipdol`
-
-## Лицензия
-
-Все права защищены (All Rights Reserved). Copyright (c) 2026 Nikita Zaporozhets.
-
-Исходный код — proprietary: копирование, изменение, распространение и коммерческое использование без письменного разрешения запрещены. См. файл `LICENSE`.
+Copyright © 2026 Nikita Zaporozhets. All rights reserved. The code is proprietary; see [LICENSE](LICENSE).
